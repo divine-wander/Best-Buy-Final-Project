@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Best Buy | Employee Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body data-page="admin">
+
+    <header>
+        <a class="brand" href="index.html">BEST BUY</a>
+        <nav>
+            <a href="index.html">Store</a>
+            <a href="admin.html" aria-current="page">Employee Portal</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Employee Portal</h1>
+        <p>Manage customer orders and fulfillment requests.</p>
+    </section>
+
+    <main class="container">
+
+        <div class="section-heading">
+            <h2>Customer Orders</h2>
+            <button id="refresh">Refresh Orders</button>
+        </div>
+
+        <p id="message" role="status"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Order ID</th>
+                        <th scope="col">Products</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="orders"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer>
+        Best Buy Cloud Store | CST8915 Academic Project
+    </footer>
+
+</body>
+</html>

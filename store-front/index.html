@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Best Buy | Online Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body data-page="store">
+
+    <header>
+        <a class="brand" href="index.html">BEST BUY</a>
+        <nav>
+            <a href="index.html" aria-current="page">Store</a>
+            <a href="admin.html">Employee Portal</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Technology for every lifestyle.</h1>
+        <p>Explore our latest electronics and accessories.</p>
+    </section>
+
+    <main class="store-layout">
+        <section>
+            <h2>Shop our products</h2>
+            <div id="products" class="product-grid"></div>
+        </section>
+
+        <aside class="cart">
+            <h2>Shopping Cart</h2>
+            <div id="cart-items"></div>
+
+            <h3>Total: <span id="cart-total">$0.00</span></h3>
+
+            <button id="checkout">Place Order</button>
+            <p id="message" role="status"></p>
+        </aside>
+    </main>
+
+    <footer>
+        Best Buy Cloud Store | CST8915 Academic Project
+    </footer>
+
+</body>
+</html>

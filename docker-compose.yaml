@@ -1,0 +1,17 @@
+services:
+  order-service:
+    build: ./order-service
+    environment:
+      COSMOS_ENDPOINT: ${COSMOS_ENDPOINT}
+      COSMOS_KEY: ${COSMOS_KEY}
+      COSMOS_DATABASE: ${COSMOS_DATABASE}
+      COSMOS_CONTAINER: ${COSMOS_CONTAINER}
+      SERVICEBUS_SEND_CONNECTION_STRING: ${SERVICEBUS_SEND_CONNECTION_STRING}
+      SERVICEBUS_QUEUE: ${SERVICEBUS_QUEUE}
+
+  store-front:
+    build: ./store-front
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - order-service

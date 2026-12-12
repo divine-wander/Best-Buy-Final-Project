@@ -10,3 +10,7 @@ node_modules/
 secrets.yaml
 *.pem
 *.log
+.pytest_cache/
+*.pyo
+.coverage
+htmlcov/
