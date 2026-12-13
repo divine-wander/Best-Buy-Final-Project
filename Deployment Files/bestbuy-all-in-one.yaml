@@ -24,6 +24,8 @@ spec:
                 name: bestbuy-config
             - secretRef:
                 name: order-service-secrets
+            - secretRef:
+                name: analytics-reader
           resources:
             requests:
               cpu: "100m"
@@ -84,7 +86,7 @@ spec:
               cpu: "500m"
               memory: "512Mi"
 ---
-# Customer and Employee Frontend
+# Customer, Employee and Manager Frontend
 apiVersion: apps/v1
 kind: Deployment
 metadata:

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Best Buy | Manager Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="dashboard.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a class="brand" href="index.html">BEST BUY</a>
+
+        <nav>
+            <a href="index.html">Store</a>
+            <a href="admin.html">Employee Portal</a>
+            <a href="dashboard.html" aria-current="page">
+                Manager Dashboard
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Sales Analytics Dashboard</h1>
+        <p>Business insights from fulfilled customer orders.</p>
+    </section>
+
+    <main class="container">
+
+        <div class="section-heading">
+            <h2>Sales Performance</h2>
+            <button id="refresh">Refresh Analytics</button>
+        </div>
+
+        <div class="metrics-grid">
+
+            <article class="metric-card">
+                <h3>Total Revenue</h3>
+                <p id="revenue">$0.00</p>
+            </article>
+
+            <article class="metric-card">
+                <h3>Fulfilled Orders</h3>
+                <p id="fulfilled">0</p>
+            </article>
+
+            <article class="metric-card">
+                <h3>Units Sold</h3>
+                <p id="units">0</p>
+            </article>
+
+            <article class="metric-card">
+                <h3>Top Category</h3>
+                <p id="top-category">No data</p>
+            </article>
+
+        </div>
+
+        <section class="analytics-panel">
+            <h2>Revenue by Product Category</h2>
+
+            <div id="category-chart"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Category</th>
+                            <th scope="col">Revenue (CAD)</th>
+                            <th scope="col">Units Sold</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="category-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="last-updated">Awaiting analytics data...</p>
+        <p id="analytics-status" role="status"></p>
+
+        <p class="analytics-source">
+            Data source: Azure Event Hubs, Azure Stream Analytics
+            and Azure Blob Storage.
+            Automatically refreshed every 15 seconds.
+        </p>
+
+    </main>
+
+    <footer>
+        Best Buy Cloud Store | CST8915 Academic Project
+    </footer>
+
+</body>
+</html>

@@ -10,10 +10,12 @@ from azure.core.exceptions import AzureError
 from azure.cosmos import CosmosClient
 from azure.cosmos.exceptions import CosmosResourceNotFoundError
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
+from analytics_api import analytics
 
 load_dotenv()
 
 app = Flask(__name__)
+app.register_blueprint(analytics)
 
 # Product catalogue with prices in Canadian cents
 PRODUCTS = [
