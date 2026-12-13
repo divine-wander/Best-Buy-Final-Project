@@ -4,7 +4,7 @@
 
 **Author:** Morgan Wahome Githae
 
-**Video Demonstration:** [YouTube link to be added]
+**Video Demonstration:** [Demo](https://youtu.be/bH4Q77SqbV8)
 
 ---
 
@@ -790,7 +790,7 @@ These challenges reinforced the importance of incremental testing, credential ma
 
 ## 13. Manager Pitch and Video Demonstration
 
-**YouTube Video:** [Insert final YouTube demonstration link here]
+**YouTube Video:** [Demo](https://youtu.be/bH4Q77SqbV8)
 
 The demonstration covers:
 
