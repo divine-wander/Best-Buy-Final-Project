@@ -44,6 +44,17 @@ async function loadProducts() {
         const card = element("article", "", "product-card");
         const button = element("button", "Add to Cart");
 
+        const image = document.createElement("img");
+        image.src = `images/${product.id}.jpg`;
+        image.alt = "";
+        image.className = "product-image";
+        image.loading = "lazy";
+
+        button.setAttribute(
+            "aria-label",
+            `Add ${product.name} to cart`
+        );
+
         button.addEventListener("click", () => {
             const existing = cart.get(product.id);
 
@@ -62,6 +73,7 @@ async function loadProducts() {
         });
 
         card.append(
+            image,
             element("p", product.category, "category"),
             element("h3", product.name),
             element("p", money(product.price_cents), "price"),
@@ -88,8 +100,12 @@ function renderCart() {
         total += subtotal;
 
         const item = element("div", "", "cart-item");
-
         const remove = element("button", "Remove");
+
+        remove.setAttribute(
+            "aria-label",
+            `Remove ${product.name} from cart`
+        );
 
         remove.addEventListener("click", () => {
             cart.delete(product.id);

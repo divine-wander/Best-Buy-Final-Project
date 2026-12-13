@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bestbuy-config
+data:
+  COSMOS_ENDPOINT: "https://best-buy-cosmos-mwg.documents.azure.com:443/"
+  COSMOS_DATABASE: "bestbuy-db"
+  COSMOS_CONTAINER: "orders"
+  SERVICEBUS_QUEUE: "fulfillment-queue"
+  EVENTHUB_NAME: "order-events"
