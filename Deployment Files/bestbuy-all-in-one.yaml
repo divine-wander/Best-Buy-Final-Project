@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: morgangithae/bestbuy-order-service:v1
+          image: morgangithae/bestbuy-order-service:0347b112a2e6e946122d43a4279af631464932fb
           imagePullPolicy: Always
           ports:
             - containerPort: 5000
@@ -71,7 +71,7 @@ spec:
     spec:
       containers:
         - name: fulfillment-service
-          image: morgangithae/bestbuy-fulfillment-service:v1
+          image: morgangithae/bestbuy-fulfillment-service:94b27034368e86cccdf4d93a1125923e6da28af8
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
@@ -103,7 +103,7 @@ spec:
     spec:
       containers:
         - name: store-front
-          image: morgangithae/bestbuy-store-front:v2
+          image: morgangithae/bestbuy-store-front:0347b112a2e6e946122d43a4279af631464932fb
           imagePullPolicy: Always
           ports:
             - containerPort: 80
