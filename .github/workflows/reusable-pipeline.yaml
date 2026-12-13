@@ -1,47 +1,3 @@
-name: Reusable CI/CD Pipeline
-
-on:
-  workflow_call:
-    inputs:
-      service:
-        required: true
-        type: string
-
-permissions:
-  contents: read
-
-jobs:
-  pipeline:
-    name: Build, Test, Release and Deploy
-    runs-on: ubuntu-latest
-
-    env:
-      IMAGE: morgangithae/bestbuy-${{ inputs.service }}:${{ github.sha }}
-      SERVICE: ${{ inputs.service }}
-
-    steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
-
-      # Build the container image
-      - name: Build
-        run: docker build -t "$IMAGE" "./$SERVICE"
-
-      # Configure Python for backend testing
-      - name: Setup Python
-        if: inputs.service != 'store-front'
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.14'
-
-      - name: Install test dependencies
-        if: inputs.service != 'store-front'
-        run: pip install -r "$SERVICE/requirements.txt"
-
-      - name: Test backend service
-        if: inputs.service != 'store-front'
-        run: python -m pytest "$SERVICE" -v
-
       # Verify frontend functionality
       - name: Test storefront
         if: inputs.service == 'store-front'
@@ -54,62 +10,30 @@ jobs:
             -p 127.0.0.1:8080:80 \
             "$IMAGE"
 
-          curl --fail --retry 10 --retry-connrefused \
-            --retry-delay 1 http://localhost:8080/health
+          trap 'docker logs storefront-test; docker rm -f storefront-test' EXIT
 
-          curl --fail http://localhost:8080/index.html
-          curl --fail http://localhost:8080/admin.html
+          echo "Checking Nginx readiness..."
+
+          curl --fail --silent --show-error \
+            --retry 15 \
+            --retry-all-errors \
+            --retry-delay 2 \
+            --max-time 5 \
+            http://127.0.0.1:8080/health
+
+          echo "Testing storefront pages..."
+
+          curl --fail --silent --show-error http://127.0.0.1:8080/index.html --output /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:8080/admin.html --output /dev/null
+
+          echo "Testing product images..."
 
           for id in P001 P002 P003 P004 P005 P006 P007 P008; do
             curl --fail --silent --show-error \
-              "http://localhost:8080/images/$id.jpg" \
+              "http://127.0.0.1:8080/images/$id.jpg" \
               --output /dev/null
+
+            echo "$id passed"
           done
 
-      # Authenticate with Docker Hub
-      - name: Docker Hub login
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      # Publish the tested image
-      - name: Release
-        run: docker push "$IMAGE"
-
-      # Configure Kubernetes CLI
-      - name: Setup kubectl
-        uses: azure/setup-kubectl@v4
-        with:
-          version: 'v1.36.6'
-
-      - name: Configure AKS access
-        env:
-          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
-        run: |
-          mkdir -p "$HOME/.kube"
-          printf '%s' "$KUBE_CONFIG" > "$HOME/.kube/config"
-          chmod 600 "$HOME/.kube/config"
-
-      # Deploy the new container image
-      - name: Deploy
-        run: |
-          kubectl set image \
-            deployment/"$SERVICE" \
-            "$SERVICE=$IMAGE"
-
-          kubectl rollout status \
-            deployment/"$SERVICE" \
-            --timeout=300s
-
-      # Verify deployment
-      - name: Verify deployment
-        run: |
-          kubectl get deployment "$SERVICE"
-
-          kubectl get deployment "$SERVICE" \
-            -o jsonpath='{.spec.template.spec.containers[0].image}'
-
-      - name: Cleanup credentials
-        if: always()
-        run: rm -f "$HOME/.kube/config"
+          echo "All storefront smoke tests passed."
