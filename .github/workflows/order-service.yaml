@@ -1,0 +1,17 @@
+name: Order Service CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'order-service/**'
+      - '.github/workflows/order-service.yaml'
+      - '.github/workflows/reusable-pipeline.yaml'
+  workflow_dispatch:
+
+jobs:
+  order-service:
+    uses: ./.github/workflows/reusable-pipeline.yaml
+    with:
+      service: order-service
+    secrets: inherit

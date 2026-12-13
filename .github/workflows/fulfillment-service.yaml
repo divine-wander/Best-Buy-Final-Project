@@ -1,0 +1,17 @@
+name: Fulfillment Service CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fulfillment-service/**'
+      - '.github/workflows/fulfillment-service.yaml'
+      - '.github/workflows/reusable-pipeline.yaml'
+  workflow_dispatch:
+
+jobs:
+  fulfillment-service:
+    uses: ./.github/workflows/reusable-pipeline.yaml
+    with:
+      service: fulfillment-service
+    secrets: inherit

@@ -1,0 +1,17 @@
+name: Storefront CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'store-front/**'
+      - '.github/workflows/store-front.yaml'
+      - '.github/workflows/reusable-pipeline.yaml'
+  workflow_dispatch:
+
+jobs:
+  store-front:
+    uses: ./.github/workflows/reusable-pipeline.yaml
+    with:
+      service: store-front
+    secrets: inherit
